@@ -1,6 +1,6 @@
 # Digital logic circuits
 
-I worked on two one-bit arithmetic circuits, a **half subtractor** and a **half adder**. Both use XOR for the first output. The second output tells them apart.
+I built a one-bit **half subtractor** and a **half adder** on breadboards. Both use XOR for the first output. The second output tells them apart.
 
 | A | B | Difference (A − B) | Borrow | Sum (A + B) | Carry |
 |---|---|---|---|---|---|
@@ -11,10 +11,22 @@ I worked on two one-bit arithmetic circuits, a **half subtractor** and a **half 
 
 ## Half subtractor
 
+I drew the gate schematic, modeled the wiring in Tinkercad and built the circuit on a breadboard with switch inputs and two LED outputs.
+
+![Half subtractor on a breadboard with the green LED lit](images/subtractor-green.jpg)
+
+[Second switch setting](images/subtractor-alternate.jpg) · [Side view of the wiring](images/subtractor-side.jpg)
+
+### How the circuit works
+
 My handwritten notes cover all four cases of A − B. The input order matters. Both 0 − 1 and 1 − 0 give a difference bit of 1, but only 0 − 1 requires a borrow from the next bit.
 
 - Difference = A XOR B
 - Borrow = (NOT A) AND B
+
+![Half-subtractor schematic showing XOR for difference and an inverter feeding AND for borrow](images/subtractor-schematic.png)
+
+The [Tinkercad breadboard layout](images/subtractor-tinkercad.png) shows a 74HC04 inverter, a 74HC86 XOR gate and a 74HC08 AND gate. The XOR gate takes A and B directly. Only the borrow path inverts A before combining it with B.
 
 <details>
 <summary>View my handwritten half-subtractor truth table and calculations</summary>
@@ -33,7 +45,7 @@ I built a one-bit half adder on a breadboard using 74LS86 XOR and 74LS08 AND gat
 
 Both gates share inputs A and B. The XOR gate drives the green LED when exactly one input is high. The AND gate drives the red LED when both inputs are high. Reading the LEDs in **carry, sum** order gives the two-bit result. For example, 1 + 1 produces binary 10, so only the red LED lights up.
 
-## Bench measurements
+## Bench measurements for the half adder and individual gates
 
 I changed the switch positions and recorded the LED states for each input pair. Pull-up resistors held the inputs high when the switches were open.
 
